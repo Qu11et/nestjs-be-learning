@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, IsArray, ArrayMinSize, ArrayMaxSize, IsUrl, IsOptional } from 'class-validator';
+import { IsString, IsNotEmpty, IsArray, ArrayMinSize, ArrayMaxSize, IsUrl, IsOptional, IsInt } from 'class-validator';
 
 export class CreateMovieDto {
   @ApiProperty({
@@ -11,12 +11,12 @@ export class CreateMovieDto {
   title: string;
 
   @ApiProperty({
-    description: 'Đạo diễn',
-    example: 'Anthony Russo, Joe Russo',
+    description: 'ID của đạo diễn',
+    example: 1,
   })
-  @IsString()
+  @IsInt()
   @IsNotEmpty()
-  director: string;
+  directorId: number;
 
   @ApiProperty({
     description: 'Danh sách diễn viên (tối đa 3)',
@@ -64,13 +64,13 @@ export class UpdateMovieDto {
   title?: string;
 
   @ApiProperty({
-    description: 'Đạo diễn',
-    example: 'Anthony Russo, Joe Russo',
+    description: 'ID của đạo diễn',
+    example: 1,
     required: false,
   })
-  @IsString()
+  @IsInt()
   @IsOptional()
-  director?: string;
+  directorId?: number;
 
   @ApiProperty({
     description: 'Danh sách diễn viên (tối đa 3)',
@@ -131,4 +131,13 @@ export class MovieFilterDto {
   @IsString()
   @IsOptional()
   genre?: string;
+
+  @ApiProperty({
+    description: 'Lọc theo đạo diễn',
+    example: 1,
+    required: false,
+  })
+  @IsInt()
+  @IsOptional()
+  directorId?: number;
 }

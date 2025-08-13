@@ -5,8 +5,10 @@ import {
   ManyToOne,
   CreateDateColumn,
   UpdateDateColumn,
+  JoinColumn,
 } from 'typeorm';
 import { User } from '../../users/entities/user.entity';
+import { Director } from '../../directors/entities/director.entity';
 
 @Entity('movies')
 export class Movie {
@@ -16,8 +18,17 @@ export class Movie {
   @Column()
   title: string;
 
+  // Remove the string director field
+  // @Column()
+  // director: string;
+
+  // Add relationship to Director entity
+  @ManyToOne(() => Director, (director) => director.movies)
+  @JoinColumn({ name: 'directorId' })
+  director: Director;
+
   @Column()
-  director: string;
+  directorId: number;
 
   @Column('text', { array: true })
   actors: string[];

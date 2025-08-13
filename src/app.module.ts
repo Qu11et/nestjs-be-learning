@@ -6,6 +6,8 @@ import { UsersModule } from './users/users.module';
 import { MoviesModule } from './movies/movies.module';
 import { User } from './users/entities/user.entity';
 import { Movie } from './movies/entities/movie.entity';
+import { DirectorsModule } from './directors/directors.module';
+import { Director } from './directors/entities/director.entity';
 
 @Module({
   imports: [
@@ -19,12 +21,13 @@ import { Movie } from './movies/entities/movie.entity';
       username: process.env.DATABASE_USERNAME,
       password: process.env.DATABASE_PASSWORD,
       database: process.env.DATABASE_NAME,
-      entities: [User, Movie],
+      entities: [User, Movie, Director],
       synchronize: true, // Chỉ dùng trong development
     }),
     AuthModule,
     UsersModule,
     MoviesModule,
+    DirectorsModule,
   ],
 })
 export class AppModule {}

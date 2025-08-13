@@ -21,7 +21,8 @@ export class MoviesService {
   }
 
   async findAll(userId: number, filterDto: MovieFilterDto): Promise<Movie[]> {
-    const queryBuilder = this.movieRepository.createQueryBuilder('movie');
+    const queryBuilder = this.movieRepository.createQueryBuilder('movie')
+      .leftJoinAndSelect('movie.director', 'director'); // Include director information
     
     queryBuilder.where('movie.userId = :userId', { userId });
 
@@ -36,6 +37,12 @@ export class MoviesService {
         genre: `%${filterDto.genre}%`,
       });
     }
+    
+    if (filterDto.directorId) {
+      queryBuilder.andWhere('movie.directorId = :directorId', {
+        directorId: filterDto.directorId,
+      });
+    }
 
     queryBuilder.orderBy('movie.createdAt', 'DESC');
 
@@ -45,6 +52,7 @@ export class MoviesService {
   async findOne(userId: number, id: number): Promise<Movie> {
     const movie = await this.movieRepository.findOne({
       where: { id, userId },
+      relations: ['director'], // Include director information
     });
 
     if (!movie) {
